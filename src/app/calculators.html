@@ -1,0 +1,247 @@
+<section class="calculator-module" aria-labelledby="calculators-heading">
+  <div class="mb-6 flex items-start justify-between gap-4">
+    <div>
+      <p class="text-xs font-semibold uppercase tracking-wider text-brand">
+        Decide con más información
+      </p>
+      <h2 id="calculators-heading" class="mt-2 text-2xl font-semibold text-navy">
+        Haz tus números
+      </h2>
+    </div>
+    <svg apIcon="arrow-up-right" class="size-6 text-brand" aria-hidden="true"></svg>
+  </div>
+  <div class="calc-tabs" role="tablist" aria-label="Herramientas de estimación">
+    @for (t of tabs; track t.id; let i = $index) {
+      <button
+        [id]="`tab-${t.id}`"
+        role="tab"
+        [attr.aria-selected]="tab === t.id"
+        [attr.aria-controls]="`panel-${t.id}`"
+        [attr.tabindex]="tab === t.id ? 0 : -1"
+        (click)="tab = t.id"
+        (keydown)="moveTab($event, i)"
+      >
+        {{ t.label }}
+      </button>
+    }
+  </div>
+  <p class="mb-5 text-xs leading-relaxed text-muted">
+    Supuestos editables, no ofertas bancarias. No se ha precargado ninguna tasa ni ingreso de
+    alquiler. Los valores en cero no incluyen gastos hasta que los introduzcas.
+  </p>
+  <div
+    [id]="`panel-${tab}`"
+    role="tabpanel"
+    [attr.aria-labelledby]="`tab-${tab}`"
+    class="calc-layout"
+  >
+    <div class="calc-inputs">
+      @if (tab === 'mortgage') {
+        <ap-number-field
+          label="Precio de la propiedad (USD)"
+          [value]="price"
+          (valueChange)="price = $event"
+          [min]="0.01"
+        ></ap-number-field
+        ><ap-number-field
+          label="Prima (%)"
+          [value]="down"
+          (valueChange)="down = $event"
+          [max]="100"
+          [slider]="{ max: 100, step: 1 }"
+        ></ap-number-field
+        ><ng-container [ngTemplateOutlet]="financingFields"></ng-container
+        ><ap-number-field
+          label="Seguros y cargos mensuales (USD)"
+          [value]="monthlyExtras"
+          (valueChange)="monthlyExtras = $event"
+        ></ap-number-field>
+      }
+      @if (tab === 'capacity') {
+        <ap-number-field
+          label="Ingreso neto mensual (USD)"
+          [value]="income"
+          (valueChange)="income = $event"
+          [min]="0.01"
+        ></ap-number-field
+        ><ap-number-field
+          label="Otras cuotas de deuda al mes (USD)"
+          [value]="debt"
+          (valueChange)="debt = $event"
+        ></ap-number-field
+        ><ap-number-field
+          label="Porcentaje de ingreso para deudas (%)"
+          [value]="share"
+          (valueChange)="share = $event"
+          [min]="1"
+          [max]="100"
+        ></ap-number-field
+        ><ap-number-field
+          label="Prima disponible (USD)"
+          [value]="deposit"
+          (valueChange)="deposit = $event"
+        ></ap-number-field
+        ><ng-container [ngTemplateOutlet]="financingFields"></ng-container>
+      }
+      @if (tab === 'yield') {
+        <ap-number-field
+          label="Precio de compra (USD)"
+          [value]="price"
+          (valueChange)="price = $event"
+          [min]="0.01"
+        ></ap-number-field
+        ><ap-number-field
+          label="Compra, cierre y adecuaciones (USD)"
+          [value]="costs"
+          (valueChange)="costs = $event"
+        ></ap-number-field
+        ><ap-number-field
+          label="Alquiler mensual supuesto (USD)"
+          [value]="rent"
+          (valueChange)="rent = $event"
+        ></ap-number-field
+        ><ap-number-field
+          label="Ocupación anual supuesta (%)"
+          [value]="occupancy"
+          (valueChange)="occupancy = $event"
+          [max]="100"
+        ></ap-number-field
+        ><ap-number-field
+          label="Gastos operativos anuales (USD)"
+          [value]="annualExpenses"
+          (valueChange)="annualExpenses = $event"
+        ></ap-number-field>
+      }
+      @if (tab === 'budget') {
+        <ap-number-field
+          label="Ingreso neto mensual (USD)"
+          [value]="income"
+          (valueChange)="income = $event"
+          [min]="0.01"
+        ></ap-number-field
+        ><ap-number-field
+          [label]="
+            ['Residencial', 'Recreativo y Turístico'].includes(property.type)
+              ? 'Porcentaje destinado a vivienda (%)'
+              : 'Porcentaje destinado al inmueble (%)'
+          "
+          [value]="share"
+          (valueChange)="share = $event"
+          [min]="1"
+          [max]="100"
+        ></ap-number-field
+        ><ap-number-field
+          label="Alquiler mensual (USD)"
+          [value]="rent"
+          (valueChange)="rent = $event"
+        ></ap-number-field
+        ><ap-number-field
+          label="Servicios mensuales (USD)"
+          [value]="services"
+          (valueChange)="services = $event"
+        ></ap-number-field
+        ><ap-number-field
+          label="Mantenimiento mensual (USD)"
+          [value]="maintenance"
+          (valueChange)="maintenance = $event"
+        ></ap-number-field
+        ><ap-number-field
+          label="Otros gastos mensuales (USD)"
+          [value]="otherExpenses"
+          (valueChange)="otherExpenses = $event"
+        ></ap-number-field
+        ><ap-number-field
+          label="Meses de depósito supuesto"
+          [value]="depositMonths"
+          (valueChange)="depositMonths = $event"
+          [max]="24"
+        ></ap-number-field>
+      }
+    </div>
+    @if (tab === 'mortgage') {
+      <ap-calc-result
+        label="Cuota mensual estimada"
+        [value]="mortgageReady ? money(payment + +monthlyExtras) : null"
+        note="Capital e intereses de una cuota nivelada más los cargos mensuales introducidos. No incluye gastos de cierre, impuestos ni otros seguros no ingresados."
+      >
+        <dl class="calc-breakdown">
+          <dt>Monto a financiar</dt>
+          <dd>{{ money(principal) }}</dd>
+          <dt>Capital e intereses / mes</dt>
+          <dd>{{ money(payment) }}</dd>
+          <dt>Prima</dt>
+          <dd>{{ money(+price - principal) }}</dd>
+        </dl>
+      </ap-calc-result>
+    }
+    @if (tab === 'capacity') {
+      <ap-calc-result
+        label="Precio de compra orientativo"
+        [value]="capacityReady ? money(capacity.price) : null"
+        note="Descuenta las deudas de la proporción de ingreso elegida; convierte la cuota restante en crédito y suma tu prima. Excluye seguros y gastos de cierre. No equivale a aprobación bancaria."
+      >
+        <dl class="calc-breakdown">
+          <dt>Cuota disponible / mes</dt>
+          <dd>{{ money(capacity.available) }}</dd>
+          <dt>Crédito estimado</dt>
+          <dd>{{ money(capacity.loan) }}</dd>
+        </dl>
+      </ap-calc-result>
+    }
+    @if (tab === 'yield') {
+      <ap-calc-result
+        label="Rentabilidad neta anual estimada"
+        [value]="yieldReady ? `${yieldResult.netYield.toFixed(2)}%` : null"
+        note="Rentas ajustadas por ocupación menos gastos operativos, sobre precio más costos de compra. No incluye deuda, plusvalía, reventa ni impuestos no ingresados. No garantiza rendimiento."
+      >
+        <dl class="calc-breakdown">
+          <dt>Inversión total</dt>
+          <dd>{{ money(yieldResult.investment) }}</dd>
+          <dt>Ingresos anuales</dt>
+          <dd>{{ money(yieldResult.gross) }}</dd>
+          <dt>Flujo neto anual</dt>
+          <dd>{{ money(yieldResult.net) }}</dd>
+          <dt>Rentabilidad bruta</dt>
+          <dd>{{ yieldResult.grossYield.toFixed(2) }}%</dd>
+        </dl>
+      </ap-calc-result>
+    }
+    @if (tab === 'budget') {
+      <ap-calc-result
+        label="Costo mensual de alquiler"
+        [value]="budgetReady ? money(budget.total) : null"
+        note="Incluye renta, servicios y mantenimiento introducidos. La entrada suma primer mes y depósito supuesto; excluye mudanza y comisiones. No es una recomendación financiera."
+      >
+        <dl class="calc-breakdown">
+          <dt>Renta máxima según tu proporción</dt>
+          <dd>{{ money(budget.ceiling) }}</dd>
+          <dt>Saldo después de todos los gastos</dt>
+          <dd>{{ money(budget.remaining) }}</dd>
+          <dt>Entrada y depósito</dt>
+          <dd>{{ money(budget.entry) }}</dd>
+        </dl>
+      </ap-calc-result>
+    }
+  </div>
+  <p class="mt-4 text-xs leading-relaxed text-muted">
+    Herramienta informativa en USD. Introduce valores no negativos; porcentajes entre 0 y 100 y
+    plazo entre 1 y 50 años. Verifica las condiciones aplicables con tu entidad financiera o asesor.
+  </p>
+</section>
+<ng-template #financingFields>
+  <ap-number-field
+    label="Tasa anual de tu simulación (%)"
+    [value]="rate"
+    (valueChange)="rate = $event"
+    [max]="100"
+    [slider]="{ max: 100, step: 0.1 }"
+  ></ap-number-field
+  ><ap-number-field
+    label="Plazo (años)"
+    [value]="years"
+    (valueChange)="years = $event"
+    [min]="1"
+    [max]="50"
+    [slider]="{ max: 50, step: 1 }"
+  ></ap-number-field>
+</ng-template>

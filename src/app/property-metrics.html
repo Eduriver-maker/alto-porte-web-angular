@@ -1,0 +1,9 @@
+<dl class="property-metrics">
+  @for (m of items; track m.label) {
+    <div>
+      <svg [apIcon]="m.icon" class="size-4 text-brand" aria-hidden="true"></svg>
+      <dd>{{ m.value }}</dd>
+      <dt>{{ m.label }}</dt>
+    </div>
+  }
+</dl>

@@ -1,0 +1,31 @@
+<section id="contacto" class="py-16 lg:py-24">
+  <div apContainer>
+    <div
+      class="relative overflow-hidden rounded-3xl bg-[linear-gradient(120deg,#10245c,#2745e4)] p-8 text-white sm:p-12"
+    >
+      <span
+        apIsotipo
+        class="pointer-events-none absolute -bottom-20 -right-16 size-96 opacity-10"
+        color="#fff"
+      ></span>
+      <div class="relative flex flex-col justify-between gap-8 lg:flex-row lg:items-center">
+        <div class="max-w-xl">
+          <span apEyebrow light>Conversemos</span>
+          <h2 class="mt-4 text-3xl leading-tight lg:text-5xl">
+            Tus planes merecen<br /><span class="font-semibold">un buen acompañamiento.</span>
+          </h2>
+          <p class="mt-4 text-white/85">
+            Compra, venta, alquiler y asesoría para tu próximo proyecto.
+          </p>
+        </div>
+        <button apButton variant="light" size="lg" (click)="contact = true">
+          Hablar con un asesor
+          <svg apIcon="arrow-up-right" class="size-5" aria-hidden="true"></svg>
+        </button>
+      </div>
+    </div>
+    @if (contact) {
+      <ap-contact-dialog (close)="contact = false"></ap-contact-dialog>
+    }
+  </div>
+</section>

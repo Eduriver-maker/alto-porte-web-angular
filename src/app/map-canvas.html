@@ -1,0 +1,36 @@
+<div [class]="`relative overflow-hidden bg-[#eaf1ff] ${className}`">
+  <svg
+    viewBox="0 0 800 520"
+    preserveAspectRatio="xMidYMid slice"
+    class="absolute inset-0 size-full"
+    aria-hidden="true"
+  >
+    <rect width="800" height="520" fill="#eaf1ff"></rect>
+    <path
+      d="M0 400 C120 340 200 440 330 400 S560 330 800 380 L800 520 L0 520Z"
+      fill="#cfe0ff"
+    ></path>
+    <g fill="#dbeadf">
+      <rect x="60" y="60" width="140" height="90" rx="18"></rect>
+      <rect x="560" y="300" width="170" height="80" rx="18"></rect>
+      <rect x="420" y="40" width="110" height="70" rx="18"></rect>
+    </g>
+    <g stroke="#fff" stroke-linecap="round" fill="none">
+      <path d="M-20 200 C200 180 300 260 520 230 S740 150 820 180" stroke-width="16"></path>
+      <path d="M240 -20 C260 150 220 300 300 540" stroke-width="14"></path>
+      <path d="M560 -20 C540 120 620 260 580 540" stroke-width="12"></path>
+      <path d="M0 90 L800 130" stroke-width="7"></path>
+      <path d="M0 330 L800 300" stroke-width="7"></path>
+      <path d="M120 -10 L100 540" stroke-width="6"></path>
+      <path d="M400 -10 L420 540" stroke-width="6"></path>
+      <path d="M700 -10 L720 540" stroke-width="6"></path>
+    </g>
+    <path
+      d="M-20 200 C200 180 300 260 520 230 S740 150 820 180"
+      stroke="#f7f9ff"
+      stroke-width="2"
+      stroke-dasharray="10 12"
+      fill="none"
+    ></path></svg
+  ><ng-content></ng-content>
+</div>

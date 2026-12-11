@@ -1,0 +1,53 @@
+<form
+  [class]="`property-search ${compact ? 'search-compact !grid-cols-1 lg:!grid-cols-[minmax(0,1fr)_208px_118px]' : ''}`"
+  role="search"
+  aria-label="Buscar propiedades"
+  (submit)="submit($event)"
+>
+  <label [class]="`search-field search-keyword ${compact ? '!col-auto' : ''}`">
+    <span>Ubicación, proyecto o palabra clave</span
+    ><input
+      name="q"
+      type="search"
+      autocomplete="off"
+      placeholder="¿Dónde estás buscando?"
+      [value]="values.q"
+      (input)="set({ q: $any($event.target).value })"
+    />
+  </label>
+  <fieldset [class]="`search-operation ${compact ? '!col-auto !row-auto' : ''}`">
+    <legend class="sr-only">Operación</legend>
+    <div class="operation-options">
+      @for (op of ['Comprar', 'Alquilar']; track op) {
+        <label [class]="values.op === op ? 'selected' : ''"
+          ><input
+            class="sr-only"
+            type="radio"
+            name="op"
+            [value]="op"
+            [checked]="values.op === op"
+            (change)="set({ op })"
+          /><span>{{ op }}</span></label
+        >
+      }
+    </div>
+  </fieldset>
+  @if (!compact) {
+    <label class="search-field">
+      <span>Categoría</span
+      ><select name="category" (change)="set({ type: $any($event.target).value, subcategory: '' })">
+        <option value="" [selected]="!values.type">Todas las categorías</option>
+        @for (category of categories; track $index) {
+          @let name = category.name;
+          <option [value]="name" [selected]="values.type === name">
+            {{ name }}
+          </option>
+        }
+      </select>
+    </label>
+  }
+  <button apButton type="submit" [class]="`search-submit ${compact ? '!col-auto' : ''}`">
+    <svg apIcon="search" class="size-4" aria-hidden="true"></svg>
+    Buscar
+  </button>
+</form>

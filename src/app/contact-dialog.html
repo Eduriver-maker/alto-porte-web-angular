@@ -1,0 +1,53 @@
+<div
+  apModal
+  (dismiss)="close.emit()"
+  class="modal-backdrop"
+  role="dialog"
+  aria-modal="true"
+  aria-labelledby="contact-title"
+>
+  <div class="modal-scrim" (click)="close.emit()"></div>
+  <div class="modal-panel contact-dialog">
+    <div class="modal-heading">
+      <div>
+        <p class="text-xs font-medium uppercase tracking-wider text-brand">Equipo Alto Porte</p>
+        <h2 id="contact-title" class="mt-1 text-2xl font-semibold text-navy">
+          {{ title ? 'Agendar visita' : 'Hablar con un asesor' }}
+        </h2>
+      </div>
+      <button type="button" class="icon-button" (click)="close.emit()" aria-label="Cerrar contacto">
+        <svg apIcon="x" class="size-5" aria-hidden="true"></svg>
+      </button>
+    </div>
+    <p class="mb-5 text-sm leading-relaxed text-muted">
+      {{ title || 'Cuéntanos qué necesitas.' }} La solicitud no confirma disponibilidad.
+    </p>
+    <form class="space-y-4" (submit)="submit($event)">
+      <label class="block"
+        ><span apLabel>Tu nombre</span
+        ><input apField name="name" autocomplete="name" required /></label
+      ><label class="block"
+        ><span apLabel>Teléfono o correo</span><input apField name="contact" required
+      /></label>
+      @if (title) {
+        <label class="block"
+          ><span apLabel>Fecha preferida</span
+          ><input apField type="date" name="date" [attr.min]="min" required
+        /></label>
+      }
+      <p class="rounded-xl bg-paper p-3 text-xs leading-relaxed text-muted">
+        Vista de demostración: el envío a un asesor y la agenda real aún no están conectados. Puedes
+        copiar tu solicitud sin enviar datos.
+      </p>
+      <button apButton type="submit" class="w-full">
+        <svg apIcon="copy" class="size-4" aria-hidden="true"></svg>
+        Copiar solicitud
+      </button>
+      @if (status()) {
+        <p role="status" class="text-sm leading-relaxed text-brand">
+          {{ status() }}
+        </p>
+      }
+    </form>
+  </div>
+</div>

@@ -1,0 +1,59 @@
+<div class="grid min-w-0 gap-4 xl:grid-cols-[260px_minmax(0,1fr)]">
+  <div class="order-2 max-h-[640px] space-y-3 overflow-y-auto pr-1 lg:order-1">
+    @for (p of items; track p.id) {
+      <button
+        (click)="selectedId = p.id"
+        [class]="`flex w-full gap-3 rounded-2xl border bg-white p-3 text-left transition hover:shadow-soft ${cur?.id === p.id ? 'border-brand ring-4 ring-mist' : 'border-line'}`"
+      >
+        <img
+          apPhoto
+          [apPhoto]="p.img"
+          alt=""
+          loading="lazy"
+          sizes="80px"
+          class="size-20 shrink-0 rounded-xl object-cover"
+        />
+        <div class="min-w-0">
+          <p class="font-semibold text-navy">{{ priceLabel(p) }}</p>
+          <p class="truncate text-sm">{{ p.title }}</p>
+          <p class="text-xs text-muted">{{ p.zone }}</p>
+        </div>
+      </button>
+    }
+  </div>
+  <ap-map-canvas
+    className="order-1 h-[440px] rounded-3xl border border-line lg:order-2 lg:h-[640px]"
+  >
+    @for (p of items; track p.id) {
+      <button
+        apPin
+        [x]="p.pos[0] + 8"
+        [y]="p.pos[1] + 8"
+        [label]="pinLabel(p)"
+        [active]="cur?.id === p.id"
+        (click)="selectedId = p.id"
+        [attr.aria-label]="p.title"
+      ></button>
+    }
+    @if (cur) {
+      <a
+        apLink
+        [apLink]="`/propiedad/${cur.id}`"
+        class="absolute inset-x-4 bottom-4 z-20 flex gap-4 rounded-2xl bg-white p-3 shadow-lift sm:inset-x-auto sm:left-4 sm:w-[380px]"
+      >
+        <img
+          apPhoto
+          [apPhoto]="cur.img"
+          alt=""
+          sizes="96px"
+          class="size-24 rounded-xl object-cover"
+        />
+        <div class="min-w-0 flex-1">
+          <p class="text-lg font-semibold text-navy">{{ priceLabel(cur) }}</p>
+          <p class="truncate text-sm">{{ cur.title }}</p>
+          <div class="mt-2"><ap-features [p]="cur"></ap-features></div>
+        </div>
+      </a>
+    }
+  </ap-map-canvas>
+</div>

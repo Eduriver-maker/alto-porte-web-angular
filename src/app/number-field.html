@@ -1,0 +1,27 @@
+<div>
+  <label class="block">
+    <span apLabel>{{ label }}</span><input
+      apField
+      type="number"
+      inputmode="decimal"
+      [attr.min]="min"
+      [attr.max]="max"
+      [attr.step]="step"
+      [value]="value"
+      placeholder="Introduce un valor"
+      (input)="valueChange.emit($any($event.target).value)"
+    />
+  </label>
+  @if (slider) {
+    <input
+      class="calc-range"
+      [attr.aria-label]="`${label} (deslizador)`"
+      type="range"
+      [attr.min]="min"
+      [attr.max]="slider.max"
+      [attr.step]="slider.step"
+      [value]="valid(value, min, slider.max) ? +value : min"
+      (input)="valueChange.emit($any($event.target).value)"
+    />
+  }
+</div>

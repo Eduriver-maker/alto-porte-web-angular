@@ -1,0 +1,50 @@
+<section id="nosotros" class="scroll-mt-20 py-20 lg:py-28">
+  <div apContainer>
+    <div class="mb-12 grid gap-6 lg:grid-cols-2 lg:items-end">
+      <div>
+        <span apEyebrow>Por qué elegirnos</span>
+        <h2 class="mt-4 text-4xl leading-tight tracking-tight text-navy lg:text-5xl">
+          <span class="font-light">Decisiones inmobiliarias</span>&ngsp;<span class="font-bold"
+            >con visión de negocio</span
+          >
+        </h2>
+      </div>
+      <p class="max-w-lg text-lg font-light leading-relaxed text-muted lg:justify-self-end">
+        Ayudamos a familias, empresas, inversionistas y desarrolladores a avanzar con confianza, con
+        conocimiento del mercado y acompañamiento en cada etapa.
+      </p>
+    </div>
+    <div class="grid gap-4 lg:grid-cols-12">
+      <div class="relative min-h-[360px] overflow-hidden rounded-3xl lg:col-span-5">
+        <img
+          apPhoto
+          apPhoto="/img/asesoria.jpg"
+          alt="Asesores presentando una maqueta a clientes"
+          loading="lazy"
+          class="absolute inset-0 size-full object-cover"
+        />
+        <div class="absolute inset-0 bg-gradient-to-t from-navy/80 to-transparent"></div>
+        <div class="absolute bottom-0 p-7 text-white">
+          <svg apIcon="shield-check" class="mb-3 size-7 text-gold" aria-hidden="true"></svg>
+          <p class="text-2xl font-semibold leading-snug">
+            Ética y responsabilidad en cada transacción.
+          </p>
+        </div>
+      </div>
+      <div class="grid gap-4 sm:grid-cols-3 lg:col-span-7">
+        @for (s of skills; track s.t) {
+          <div
+            class="group rounded-3xl border border-line bg-white p-6 shadow-soft transition hover:-translate-y-1 hover:shadow-lift"
+          >
+            <span
+              class="mb-5 grid size-12 place-items-center rounded-2xl bg-mist text-brand transition group-hover:bg-brand group-hover:text-white"
+              ><svg [apIcon]="s.i" class="size-6" aria-hidden="true"></svg
+            ></span>
+            <h3 class="font-semibold text-navy">{{ s.t }}</h3>
+            <p class="mt-2 text-sm leading-relaxed text-muted">{{ s.d }}</p>
+          </div>
+        }
+      </div>
+    </div>
+  </div>
+</section>

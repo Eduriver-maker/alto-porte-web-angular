@@ -1,0 +1,38 @@
+<section class="bg-paper py-16 lg:py-24">
+  <div apContainer>
+    <span apEyebrow>Un espacio para cada plan</span>
+    <h2 class="mt-4 mb-8 text-3xl leading-tight tracking-tight text-navy lg:text-5xl">
+      ¿Qué estás <span class="font-semibold">buscando?</span>
+    </h2>
+    <div class="grid grid-cols-2 gap-3 lg:grid-cols-3 lg:gap-5">
+      @for (x of tiles; track x.t) {
+        <a
+          apLink
+          [apLink]="x.to"
+          class="group relative aspect-[4/3] overflow-hidden rounded-2xl lg:aspect-[16/9]"
+        >
+          <img
+            apPhoto
+            [apPhoto]="`/img/${x.img}.jpg`"
+            alt=""
+            loading="lazy"
+            sizes="(min-width: 1024px) 33vw, 50vw"
+            class="absolute inset-0 size-full object-cover transition-transform duration-700 group-hover:scale-105"
+          />
+          <div
+            class="absolute inset-0 bg-gradient-to-t from-[#081528]/95 via-[#081528]/15 to-transparent"
+          ></div>
+          <div
+            class="absolute inset-x-0 bottom-0 flex items-end justify-between gap-2 p-4 text-white lg:p-6"
+          >
+            <div>
+              <svg [apIcon]="x.icon" class="mb-2 size-5" aria-hidden="true"></svg>
+              <h3 class="text-sm font-medium lg:text-xl">{{ x.t }}</h3>
+            </div>
+            <svg apIcon="arrow-up-right" class="size-5 shrink-0" aria-hidden="true"></svg>
+          </div>
+        </a>
+      }
+    </div>
+  </div>
+</section>

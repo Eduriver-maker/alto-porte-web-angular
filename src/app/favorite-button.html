@@ -1,0 +1,12 @@
+<button
+  (click)="toggle($event)"
+  [attr.aria-label]="on ? 'Quitar de favoritos' : 'Guardar en favoritos'"
+  [attr.aria-pressed]="on"
+  [class]="`favorite-control grid size-11 shrink-0 place-items-center rounded-full bg-white/95 text-navy shadow-soft backdrop-blur transition hover:scale-110 ${appearance}`"
+>
+  <svg
+    apIcon="heart"
+    [class]="`size-[18px] transition ${on ? 'fill-brand text-brand' : ''}`"
+    aria-hidden="true"
+  ></svg>
+</button>

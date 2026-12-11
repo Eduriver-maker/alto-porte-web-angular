@@ -1,0 +1,51 @@
+<div
+  apModal
+  (dismiss)="close.emit()"
+  class="fixed inset-0 z-[60] flex flex-col bg-navy/95 p-4 backdrop-blur"
+  role="dialog"
+  aria-modal="true"
+  aria-label="Galería ampliada"
+>
+  <div class="flex items-center justify-between text-white">
+    <span class="text-sm">{{ index + 1 }} / {{ imgs.length }}</span
+    ><button
+      (click)="close.emit()"
+      aria-label="Cerrar"
+      class="grid size-11 place-items-center rounded-full bg-white/15 hover:bg-white/25"
+    >
+      <svg apIcon="x" class="size-5" aria-hidden="true"></svg>
+    </button>
+  </div>
+  <div class="relative flex min-h-0 flex-1 items-center justify-center">
+    <img
+      apPhoto
+      [apPhoto]="imgs[index]"
+      [alt]="`Imagen ${index + 1}`"
+      class="max-h-full max-w-full rounded-2xl object-contain"
+    /><button
+      (click)="indexChange.emit((index + imgs.length - 1) % imgs.length)"
+      aria-label="Anterior"
+      class="absolute left-0 grid size-12 place-items-center rounded-full bg-white text-navy sm:left-4"
+    >
+      <svg apIcon="arrow-left" class="size-5" aria-hidden="true"></svg></button
+    ><button
+      (click)="indexChange.emit((index + 1) % imgs.length)"
+      aria-label="Siguiente"
+      class="absolute right-0 grid size-12 place-items-center rounded-full bg-white text-navy sm:right-4"
+    >
+      <svg apIcon="arrow-right" class="size-5" aria-hidden="true"></svg>
+    </button>
+  </div>
+  <div class="no-scrollbar mt-4 flex justify-center gap-2 overflow-x-auto">
+    @for (g of imgs; track $index; let k = $index) {
+      <button
+        (click)="indexChange.emit(k)"
+        [attr.aria-label]="`Ver fotografía ${k + 1}`"
+        [attr.aria-pressed]="k === index"
+        [class]="`h-14 w-20 shrink-0 overflow-hidden rounded-lg border-2 ${k === index ? 'border-gold' : 'border-transparent opacity-60'}`"
+      >
+        <img apPhoto [apPhoto]="g" alt="" sizes="80px" class="size-full object-cover" />
+      </button>
+    }
+  </div>
+</div>

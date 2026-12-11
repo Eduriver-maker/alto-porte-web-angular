@@ -1,0 +1,22 @@
+<section
+  class="home-hero"
+  [style.--hero-focus]="hero.desktopFocus"
+  [style.--hero-focus-mobile]="hero.mobileFocus"
+>
+  <img
+    apPhoto
+    [apPhoto]="hero.src"
+    [alt]="hero.alt"
+    fetchpriority="high"
+    sizes="100vw"
+    class="hero-background"
+  />
+  <div class="hero-shade" aria-hidden="true"></div>
+  <div class="hero-content">
+    <div class="hero-heading">
+      <h1>Tu próxima propiedad, aquí.</h1>
+      <p>Compra o alquila en El Salvador.</p>
+    </div>
+    <div class="hero-search-panel"><ap-search-bar></ap-search-bar></div>
+  </div>
+</section>

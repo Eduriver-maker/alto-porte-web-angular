@@ -1,0 +1,23 @@
+<div>
+  @if (whatsappUrl; as url) {
+    <a class="contact-alternative" [href]="url" target="_blank" rel="noreferrer">
+      <svg apIcon="message-circle" class="size-5" aria-hidden="true"></svg>
+      WhatsApp
+    </a>
+  } @else {
+    <button
+      type="button"
+      class="contact-alternative"
+      (click)="notice = !notice"
+      [attr.aria-expanded]="notice"
+    >
+      <svg apIcon="message-circle" class="size-5" aria-hidden="true"></svg>
+      WhatsApp
+    </button>
+  }
+  @if (notice) {
+    <p role="status" class="mt-2 text-xs leading-relaxed text-muted">
+      El número oficial de WhatsApp está pendiente de configuración.
+    </p>
+  }
+</div>

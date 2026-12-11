@@ -1,0 +1,15 @@
+<div class="calc-result">
+  <svg apIcon="calculator" class="mb-5 size-6 text-[#bbccff]" aria-hidden="true"></svg>
+  <p class="text-sm text-white/85">{{ label }}</p>
+  <output class="mt-2 block text-3xl font-semibold tracking-tight lg:text-4xl" aria-live="polite">{{
+    value ?? 'Por calcular'
+  }}</output>
+  @if (value) {
+    <ng-content></ng-content>
+  } @else {
+    <p class="mt-4 text-sm leading-relaxed text-white/85">
+      Completa los datos y supuestos para ver una estimación.
+    </p>
+  }
+  <p class="mt-auto pt-6 text-xs leading-relaxed text-white/80">{{ note }}</p>
+</div>
